@@ -1,0 +1,40 @@
+@model Product
+@{
+    ViewData["Title"] = Model.Name;
+    var image = string.IsNullOrWhiteSpace(Model.Photo) ? "/img/products/product-1-1.png" : Model.Photo;
+    var currentPrice = Model.PriceSale ?? Model.Price ?? 0;
+}
+
+<section class="py-5">
+    <div class="container">
+        @if (TempData["Success"] is string message)
+        {
+            <div class="alert alert-success">@message</div>
+        }
+        <div class="row g-5 align-items-center">
+            <div class="col-lg-6 text-center">
+                <img src="@image" class="img-fluid" style="max-height:520px;object-fit:contain" alt="@Model.Name">
+            </div>
+            <div class="col-lg-6">
+                <a asp-action="Index" class="text-decoration-none">Back to products</a>
+                <p class="text-uppercase text-primary fw-bold mt-3 mb-1">@Model.Category?.Name</p>
+                <h1 class="display-5 fw-bold">@Model.Name</h1>
+                <div class="my-3">
+                    <strong class="fs-3 text-danger">@currentPrice.ToString("N0") VND</strong>
+                    @if (Model.PriceSale.HasValue && Model.Price.HasValue)
+                    {
+                        <del class="text-muted fs-5 ms-2">@Model.Price.Value.ToString("N0") VND</del>
+                    }
+                </div>
+                <p class="lead">@Model.Description</p>
+                <div class="alert alert-success d-inline-block">In stock</div>
+                <form asp-controller="Cart" asp-action="Add" method="post" class="row g-2 mt-3">
+                    <input type="hidden" name="productId" value="@Model.Id">
+                    <input type="hidden" name="returnUrl" value="@Context.Request.Path">
+                    <div class="col-3"><input class="form-control" type="number" min="1" max="99" value="1" name="quantity"></div>
+                    <div class="col-9"><button class="swiftcart-btn w-100" type="submit">Add to cart</button></div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>

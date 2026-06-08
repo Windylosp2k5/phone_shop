@@ -1,0 +1,12 @@
+@model Category
+@{ var isEdit = Model.Id > 0; ViewData["Title"] = isEdit ? "Edit category" : "Create category"; }
+<section class="content-header"><div class="container-fluid"><h1>@ViewData["Title"]</h1></div></section>
+<section class="content"><div class="container-fluid"><form asp-action="@(isEdit ? "Edit" : "Create")" asp-route-id="@Model.Id" method="post">
+    <input asp-for="Id" type="hidden">
+    <div class="card card-primary"><div class="card-body">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <div class="form-group"><label asp-for="Name"></label><input asp-for="Name" class="form-control"><span asp-validation-for="Name" class="text-danger"></span></div>
+        <div class="form-group"><label asp-for="Description"></label><textarea asp-for="Description" class="form-control" rows="4"></textarea></div>
+    </div><div class="card-footer"><button class="btn btn-primary">Save</button> <a asp-action="Index" class="btn btn-secondary">Cancel</a></div></div>
+</form></div></section>
+@section Scripts { <partial name="~/Views/Shared/_ValidationScriptsPartial.cshtml" /> }

@@ -1,0 +1,59 @@
+@model IReadOnlyList<Product>
+@{
+    ViewData["Title"] = "Phone Shop";
+}
+
+<section class="py-5 bg-light">
+    <div class="container">
+        @if (TempData["Success"] is string message)
+        {
+            <div class="alert alert-success">@message</div>
+        }
+        <div class="row align-items-center g-4">
+            <div class="col-lg-6">
+                <span class="text-uppercase text-primary fw-bold">Modern phone store</span>
+                <h1 class="display-4 fw-bold mt-2">Find your next smartphone</h1>
+                <p class="lead">Browse real products, compare sale prices and add items to your shopping cart.</p>
+                <a asp-controller="Product" asp-action="Index" class="swiftcart-btn">Shop now</a>
+                <a asp-area="Admin" asp-controller="Product" asp-action="Index" class="btn btn-outline-dark ms-2">Admin</a>
+            </div>
+            <div class="col-lg-6 text-center">
+                <img src="~/img/landing-page/phone.png" class="img-fluid" style="max-height:420px" alt="Phone">
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="xc-product-two py-5">
+    <div class="container">
+        <div class="xc-sec-heading d-flex justify-content-between align-items-center">
+            <h3 class="xc-sec-heading__title"><span><i class="icon-power"></i></span> Featured phones</h3>
+            <a asp-controller="Product" asp-action="Index" class="btn btn-outline-dark">View all</a>
+        </div>
+        <div class="row gutter-y-20 row-cols-1 row-cols-md-2 row-cols-lg-4">
+            @foreach (var item in Model)
+            {
+                var image = string.IsNullOrWhiteSpace(item.Photo) ? "/img/products/product-1-1.png" : item.Photo;
+                var currentPrice = item.PriceSale ?? item.Price ?? 0;
+                <div class="col">
+                    <div class="xc-product-two__item h-100">
+                        <div class="xc-product-two__img">
+                            <img src="@image" alt="@item.Name" style="height:220px;object-fit:contain">
+                        </div>
+                        <div class="xc-product-two__ratting"><i class="icon-star"></i><i class="icon-star"></i><i class="icon-star"></i><i class="icon-star"></i><i class="icon-star"></i></div>
+                        <h3 class="xc-product-two__title">
+                            <a asp-controller="Product" asp-action="Details" asp-route-slug="@(item.Slug ?? item.Id.ToString())">@item.Name</a>
+                        </h3>
+                        <p class="text-muted mb-1">@item.Category?.Name</p>
+                        <h4 class="xc-product-two__price">@currentPrice.ToString("N0") VND</h4>
+                        <form asp-controller="Cart" asp-action="Add" method="post">
+                            <input type="hidden" name="productId" value="@item.Id">
+                            <input type="hidden" name="returnUrl" value="@Context.Request.Path">
+                            <button class="swiftcart-btn w-100" type="submit">Add to cart</button>
+                        </form>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>

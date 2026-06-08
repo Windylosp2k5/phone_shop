@@ -1,0 +1,48 @@
+@using phone_shop.Extensions
+@{
+    var cart = Context.Session.GetObject<List<CartItem>>("ShoppingCart") ?? [];
+    var cartCount = cart.Sum(item => item.Quantity);
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@ViewData["Title"] - Phone Shop</title>
+    <link rel="stylesheet" href="~/vendors/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="~/vendors/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="~/vendors/swiftcart-icons/style.css">
+    <link rel="stylesheet" href="~/css/swiftcart.css">
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true">
+</head>
+<body>
+    <header class="bg-dark">
+        <nav class="navbar navbar-expand-lg navbar-dark container py-3">
+            <a asp-controller="Home" asp-action="Index" class="navbar-brand fw-bold">PHONE SHOP</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"><span class="navbar-toggler-icon"></span></button>
+            <div id="mainNav" class="collapse navbar-collapse">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a asp-controller="Home" asp-action="Index" class="nav-link">Home</a></li>
+                    <li class="nav-item"><a asp-controller="Product" asp-action="Index" class="nav-link">Products</a></li>
+                    <li class="nav-item"><a asp-area="Admin" asp-controller="Product" asp-action="Index" class="nav-link">Admin</a></li>
+                </ul>
+                <form asp-controller="Product" asp-action="Index" method="get" class="d-flex me-3">
+                    <input name="keyword" class="form-control me-2" placeholder="Search phones">
+                    <button class="btn btn-outline-light">Search</button>
+                </form>
+                <a asp-controller="Cart" asp-action="Index" class="btn btn-primary">Cart (@cartCount)</a>
+            </div>
+        </nav>
+    </header>
+    <main>@RenderBody()</main>
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container d-flex justify-content-between">
+            <span>Phone Shop MVC</span>
+            <span>&copy; @DateTime.Now.Year</span>
+        </div>
+    </footer>
+    <script src="~/vendors/jquery/jquery-3.7.0.min.js"></script>
+    <script src="~/vendors/bootstrap/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
