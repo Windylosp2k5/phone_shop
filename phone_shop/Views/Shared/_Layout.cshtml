@@ -2,6 +2,7 @@
 @{
     var cart = Context.Session.GetObject<List<CartItem>>("ShoppingCart") ?? [];
     var cartCount = cart.Sum(item => item.Quantity);
+    var cartTotal = cart.Sum(item => item.Total);
 }
 <!DOCTYPE html>
 <html lang="en">
@@ -9,40 +10,225 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@ViewData["Title"] - Phone Shop</title>
+    <link rel="apple-touch-icon" sizes="180x180" href="~/img/favicons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="~/img/favicons/favicon-32x32.png">
     <link rel="stylesheet" href="~/vendors/bootstrap/css/bootstrap.min.css">
     <link rel="stylesheet" href="~/vendors/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="~/vendors/animate/animate.min.css">
+    <link rel="stylesheet" href="~/vendors/meanmenu/css/meanmenu.css">
+    <link rel="stylesheet" href="~/vendors/owl-carousel/css/owl.carousel.min.css">
+    <link rel="stylesheet" href="~/vendors/owl-carousel/css/owl.theme.default.min.css">
     <link rel="stylesheet" href="~/vendors/swiftcart-icons/style.css">
+    <link rel="stylesheet" href="~/vendors/nice-select/css/nice-select.css">
     <link rel="stylesheet" href="~/css/swiftcart.css">
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true">
 </head>
 <body>
-    <header class="bg-dark">
-        <nav class="navbar navbar-expand-lg navbar-dark container py-3">
-            <a asp-controller="Home" asp-action="Index" class="navbar-brand fw-bold">PHONE SHOP</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"><span class="navbar-toggler-icon"></span></button>
-            <div id="mainNav" class="collapse navbar-collapse">
-                <ul class="navbar-nav me-auto">
-                    <li class="nav-item"><a asp-controller="Home" asp-action="Index" class="nav-link">Home</a></li>
-                    <li class="nav-item"><a asp-controller="Product" asp-action="Index" class="nav-link">Products</a></li>
-                    <li class="nav-item"><a asp-area="Admin" asp-controller="Product" asp-action="Index" class="nav-link">Admin</a></li>
-                </ul>
-                <form asp-controller="Product" asp-action="Index" method="get" class="d-flex me-3">
-                    <input name="keyword" class="form-control me-2" placeholder="Search phones">
-                    <button class="btn btn-outline-light">Search</button>
-                </form>
-                <a asp-controller="Cart" asp-action="Index" class="btn btn-primary">Cart (@cartCount)</a>
+    <div class="xc-page-wrapper">
+        <div class="xc-scrollbar_progress"></div>
+
+        <header class="shop-header">
+            <div class="shop-topbar">
+                <div class="container d-flex justify-content-between align-items-center">
+                    <span><i class="fa-solid fa-truck-fast me-2"></i>Free delivery for orders over 10,000,000 VND</span>
+                    <span class="d-none d-md-inline">Hotline: <strong>1900 1234</strong></span>
+                </div>
             </div>
-        </nav>
-    </header>
-    <main>@RenderBody()</main>
-    <footer class="bg-dark text-white py-4 mt-5">
-        <div class="container d-flex justify-content-between">
-            <span>Phone Shop MVC</span>
-            <span>&copy; @DateTime.Now.Year</span>
+
+            <div class="xc-header-one bg-black" id="xc-header-sticky">
+                <div class="container">
+                    <div class="xc-header-one__wrapper">
+                        <div class="xc-header-one__logo">
+                            <a asp-controller="Home" asp-action="Index">
+                                <img src="~/img/logo/white-logo.png" alt="Phone Shop" width="158">
+                            </a>
+                        </div>
+
+                        <div class="xc-header-one__right">
+                            <div class="xc-header-one__search d-none d-lg-block">
+                                <form asp-controller="Product" asp-action="Index" method="get">
+                                    <input type="search" name="keyword" value="@Context.Request.Query["keyword"]"
+                                           placeholder="Search smartphones...">
+                                    <button type="submit"><i class="icon-search me-2"></i>Search</button>
+                                </form>
+                            </div>
+
+                            <div class="xc-header-one__btns d-flex">
+                                <a asp-area="Admin" asp-controller="Product" asp-action="Index"
+                                   class="xc-header-one__btn d-none d-lg-flex">
+                                    <i class="icon-user"></i>Admin
+                                </a>
+                                <a asp-controller="Cart" asp-action="Index" class="xc-header-one__btn shop-cart-link">
+                                    <span class="shop-cart-icon">
+                                        <i class="icon-grocery-store"></i>
+                                        <b>@cartCount</b>
+                                    </span>
+                                    <span class="d-none d-sm-inline">
+                                        My cart
+                                        <small>@cartTotal.ToString("N0") VND</small>
+                                    </span>
+                                </a>
+                                <div class="xc-header-one__hamburger d-lg-none">
+                                    <button type="button" class="xc-offcanvas-btn xc-header-one__btn" aria-label="Open menu">
+                                        <i class="icon-menu"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="xc-header-one__bottom d-none d-lg-block">
+                <div class="container">
+                    <div class="xc-header-one__bottom-wrapper">
+                        <div class="xc-header-one__bottom-left">
+                            <a asp-controller="Product" asp-action="Index" class="shop-category-button">
+                                <i class="icon-menu"></i>
+                                <span>All smartphones</span>
+                            </a>
+                            <div class="xc-header-one__menu xc-main-menu">
+                                <nav id="mobile-menu">
+                                    <ul class="ul-0">
+                                        <li><a asp-controller="Home" asp-action="Index">Home</a></li>
+                                        <li><a asp-controller="Product" asp-action="Index">Products</a></li>
+                                        <li><a asp-controller="Cart" asp-action="Index">Shopping cart</a></li>
+                                        <li><a asp-area="Admin" asp-controller="Product" asp-action="Index">Admin</a></li>
+                                    </ul>
+                                </nav>
+                            </div>
+                        </div>
+                        <div class="shop-header-promise">
+                            <i class="fa-solid fa-shield-halved"></i>
+                            Genuine products, reliable warranty
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="xc-body-overlay xc-close-toggler"></div>
+        <div class="xc-mobile-nav__wrapper">
+            <div class="xc-mobile-nav__overlay xc-close-toggler"></div>
+            <div class="xc-mobile-nav__content">
+                <a href="#" class="xc-mobile-nav__close xc-search-popup__close xc-close-toggler"></a>
+                <div class="logo-box">
+                    <a asp-controller="Home" asp-action="Index">
+                        <img src="~/img/logo/white-logo.png" width="150" alt="Phone Shop">
+                    </a>
+                </div>
+                <div class="xc-mobile-nav__menu"></div>
+                <ul class="xc-mobile-nav__contact list-unstyled">
+                    <li><i class="fa fa-envelope"></i><a href="mailto:support@phoneshop.vn">support@phoneshop.vn</a></li>
+                    <li><i class="fa fa-phone-alt"></i><a href="tel:19001234">1900 1234</a></li>
+                </ul>
+            </div>
         </div>
-    </footer>
+
+        <div class="xc-back-to-top-wrapper">
+            <button id="xc_back-to-top" type="button" class="xc-back-to-top-btn" aria-label="Back to top">
+                <svg width="12" height="7" viewBox="0 0 12 7" fill="none">
+                    <path d="M11 6L6 1L1 6" stroke="currentColor" stroke-width="1.5"
+                          stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+                <span class="xc-back-to-top-progress"></span>
+            </button>
+        </div>
+
+        <main class="shop-main">@RenderBody()</main>
+
+        <section class="shop-newsletter">
+            <div class="container">
+                <div class="row align-items-center g-4">
+                    <div class="col-lg-6">
+                        <span class="shop-eyebrow">Stay connected</span>
+                        <h2>Get phone deals in your inbox</h2>
+                        <p>New arrivals, price drops and practical buying tips.</p>
+                    </div>
+                    <div class="col-lg-6">
+                        <form class="shop-newsletter-form" onsubmit="return false;">
+                            <input type="email" aria-label="Email address" placeholder="Enter your email address">
+                            <button type="submit">Subscribe</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="xc-footer-one black-bg-2 pt-80">
+            <div class="container">
+                <div class="xc-footer-one__wrapper pb-60">
+                    <div class="row gutter-y-40">
+                        <div class="col-md-6 col-xl-4">
+                            <div class="xc-footer-one__widget">
+                                <div class="xc-footer-one__logo">
+                                    <a asp-controller="Home" asp-action="Index">
+                                        <img src="~/img/logo/white-logo.png" alt="Phone Shop" width="180">
+                                    </a>
+                                </div>
+                                <p class="xc-footer-one__about">
+                                    Smartphones from leading brands, transparent prices and dependable support.
+                                </p>
+                                <div class="xc-footer-one__cta">
+                                    <span><a href="tel:19001234"><i class="icon-phone"></i>1900 1234</a></span>
+                                    <span><a href="mailto:support@phoneshop.vn"><i class="icon-mail"></i>support@phoneshop.vn</a></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-3 col-xl-2">
+                            <div class="xc-footer-one__widget">
+                                <h3 class="xc-footer-one__widget-title">Shop</h3>
+                                <ul class="xc-footer-one__nav">
+                                    <li><a asp-controller="Product" asp-action="Index">All products</a></li>
+                                    <li><a asp-controller="Home" asp-action="Index">Featured phones</a></li>
+                                    <li><a asp-controller="Cart" asp-action="Index">Shopping cart</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-3 col-xl-2">
+                            <div class="xc-footer-one__widget">
+                                <h3 class="xc-footer-one__widget-title">Support</h3>
+                                <ul class="xc-footer-one__nav">
+                                    <li><a href="tel:19001234">Contact us</a></li>
+                                    <li><a asp-controller="Home" asp-action="Privacy">Privacy</a></li>
+                                    <li><a asp-area="Admin" asp-controller="Product" asp-action="Index">Store admin</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-xl-4">
+                            <div class="xc-footer-one__widget">
+                                <h3 class="xc-footer-one__widget-title">Why Phone Shop?</h3>
+                                <div class="shop-footer-benefit"><i class="fa-solid fa-circle-check"></i> Genuine products</div>
+                                <div class="shop-footer-benefit"><i class="fa-solid fa-rotate-left"></i> Easy returns</div>
+                                <div class="shop-footer-benefit"><i class="fa-solid fa-headset"></i> Friendly support</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="xc-footer-one-copyright">
+                <div class="container">
+                    <div class="xc-footer-one-copyright__wrapper">
+                        <p class="xc-footer-one-copyright__text">
+                            &copy; @DateTime.Now.Year Phone Shop. All rights reserved.
+                        </p>
+                        <div class="shop-payment-icons">
+                            <span>PayPal</span><span>COD</span><span>VISA</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
     <script src="~/vendors/jquery/jquery-3.7.0.min.js"></script>
     <script src="~/vendors/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="~/vendors/nice-select/js/nice-select.js"></script>
+    <script src="~/vendors/wow/wow.js"></script>
+    <script src="~/vendors/meanmenu/js/meanmenu.js"></script>
+    <script src="~/vendors/jquery-appear/jquery.appear.min.js"></script>
+    <script src="~/vendors/owl-carousel/js/owl.carousel.min.js"></script>
+    <script src="~/js/swiftcart.js"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

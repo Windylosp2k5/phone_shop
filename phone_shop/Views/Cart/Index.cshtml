@@ -67,9 +67,7 @@
                             <div class="d-flex justify-content-between my-3"><span>Items</span><strong>@Model.Sum(x => x.Quantity)</strong></div>
                             <hr>
                             <div class="d-flex justify-content-between fs-4"><span>Total</span><strong>@total.ToString("N0") VND</strong></div>
-                            <form asp-action="Checkout" method="post" class="mt-4">
-                                <button class="btn btn-primary btn-lg w-100">Checkout</button>
-                            </form>
+                            <a asp-action="Checkout" class="btn btn-primary btn-lg w-100 mt-4">Checkout</a>
                         </div>
                     </div>
                 </div>

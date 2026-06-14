@@ -41,4 +41,5 @@ public class ProductController : Controller
 
         return product is null ? NotFound() : View(product);
     }
+
 }

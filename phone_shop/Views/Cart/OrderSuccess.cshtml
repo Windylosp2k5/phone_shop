@@ -1,0 +1,44 @@
+@model Order
+@{
+    ViewData["Title"] = "Order placed";
+}
+
+<section class="py-5">
+    <div class="container">
+        <div class="card border-0 shadow-sm mx-auto" style="max-width: 760px">
+            <div class="card-body p-5">
+                <div class="text-center mb-4">
+                    <h1>Thank you for your order!</h1>
+                    <p class="text-muted">Your order number is <strong>#@Model.Id</strong>.</p>
+                </div>
+
+                <h4>Delivery information</h4>
+                <p class="mb-1"><strong>@Model.CustomerName</strong></p>
+                <p class="mb-1">@Model.Phone</p>
+                <p>@Model.Address</p>
+                <p class="mb-1">
+                    <strong>Payment:</strong> @PaymentMethods.GetDisplayName(Model.PaymentMethod)
+                </p>
+                <p><strong>Payment status:</strong> @Model.PaymentStatus</p>
+
+                <hr>
+                @foreach (var item in Model.Items)
+                {
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>@item.ProductName x @item.Quantity</span>
+                        <span>@item.LineTotal.ToString("N0") VND</span>
+                    </div>
+                }
+                <hr>
+                <div class="d-flex justify-content-between fs-4">
+                    <span>Total</span>
+                    <strong>@Model.TotalAmount.ToString("N0") VND</strong>
+                </div>
+
+                <a asp-controller="Product" asp-action="Index" class="btn btn-primary w-100 mt-4">
+                    Continue shopping
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
